@@ -3,7 +3,9 @@ Die Menge wird über `Console.ReadLine()` eingelesen und mit `int.TryParse()` in
 
 ### Ungültige Mengen:
 	- Nicht-numerische Eingaben werden direkt nach der Eingabe abgefangen (`Fehler 1.4`).
-	- Zahlen `<= 0` werden im ersten if-Zweig `(if (quantity <= 0))` geprüft (`Fehler 4.1`). Bei einem Fehler springt das Programm per `continue` an den Anfang der äusseren Hauptschleife zurück (`das Produkt muss neu gewählt werden`).
+	- Zahlen `<= 0` werden im ersten if-Zweig `(if (quantity <= 0))` geprüft (`Fehler 4.1`). 
+		Bei einem Fehler springt das Programm per `continue` an den Anfang der äusseren Hauptschleife 
+		zurück (`das Produkt muss neu gewählt werden`).
 
 ### Rabatt: 
 Wird über eine if / else if-Verzweigung als Multiplikator (`discount`) berechnet:
