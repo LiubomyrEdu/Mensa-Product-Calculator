@@ -1,9 +1,13 @@
 using Mensa;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
-
-
 List<Product> store = new List<Product>();
-while(true)
+
+static bool IsValidNumber(string input, out double number)
+{
+    return double.TryParse(input, out number) && number > 0;
+}
+
+while (true)
 {
     Console.WriteLine("1-Add new Product \n2-Exit");
     if (!int.TryParse(Console.ReadLine(), out int choice))
@@ -11,22 +15,24 @@ while(true)
         Console.WriteLine("Fehler 1.1: Ungültige Eingabe! Bitte geben Sie eine Zahl ein");
         continue;
     }
-    
+
     if (choice == 1)
     {
         Console.Write("Name: ");
         string nameInput = Console.ReadLine() ?? "";
 
         Console.Write("Price: ");
-        if (!double.TryParse(Console.ReadLine(), out double priceInput)) 
-        {
-            Console.WriteLine("Fehler 1.2: Ungültiger Preis"); continue;
-        }
+        string priceInput = Console.ReadLine() ?? "";
 
+        if (!IsValidNumber(priceInput, out double price))
+        {
+            Console.WriteLine("Fehler: Ungültiger Preis");
+            continue;
+        }
 
         Product newProduct = new Product();
         newProduct.Name = nameInput;
-        newProduct.Price = priceInput;
+        newProduct.Price = price;
 
         store.Add(newProduct);
         Console.WriteLine($"New Product: {nameInput} - {priceInput} CHF");
@@ -75,21 +81,26 @@ while (true)
     {
         Console.WriteLine("Fehler 3.1: Produkt nicht gefunden"); Console.ReadLine();
         continue;
-    }    
-
-    Console.WriteLine("Menge: ");
-    if (!int.TryParse(Console.ReadLine(), out int quantity)) 
-    {
-        Console.WriteLine("Fehler 1.4: Die Menge muss eine Zahl sein"); Console.ReadLine(); continue;
     }
 
+    int quantity;
+    bool validQuantity;
 
-    if (quantity <= 0)
+    do
     {
-        Console.WriteLine("Fehler 4.1: Ungültige Menge"); Console.ReadLine();
-        continue;
-    }
-    else if (quantity == 3 || quantity == 4)
+        Console.Write("Menge: ");
+        string quantityInput = Console.ReadLine() ?? "";
+
+        validQuantity = int.TryParse(quantityInput, out quantity) && quantity > 0;
+
+        if (!validQuantity)
+        {
+            Console.WriteLine("Fehler: Ungültige Menge");
+        }
+
+    } while (!validQuantity);
+
+    if (quantity == 3 || quantity == 4)
     {
         discount = 1 - 10 / 100.0;
     }
