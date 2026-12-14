@@ -4,6 +4,8 @@
 
 A simple C# console application for managing products and calculating purchase prices with automatic quantity-based discounts.
 
+**Date of last update:** 30/11/26
+
 ## About the Project
 
 This project was developed as a C# programming exercise.
