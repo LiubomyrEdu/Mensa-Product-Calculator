@@ -4,6 +4,8 @@
 
 Eine einfache C#-Konsolenanwendung zur Verwaltung von Produkten und zur Berechnung von Einkaufspreisen mit automatischen Mengenrabatten.
 
+**Date of last update:** 30/11/26
+
 ## Über das Projekt
 
 Dieses Projekt wurde im Rahmen einer C#-Programmierübung entwickelt.
