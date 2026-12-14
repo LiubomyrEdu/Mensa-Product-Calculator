@@ -95,7 +95,7 @@ while (true)
 
         if (!validQuantity)
         {
-            Console.WriteLine("Fehler: Ungültige Menge");
+            Console.WriteLine("Fehler 1.4: Ungültige Menge");
         }
 
     } while (!validQuantity);
